@@ -32,13 +32,18 @@ namespace DriveNow.API.Controllers
         public async Task<ActionResult<Cliente>> PostCliente(Cliente cliente)
         {
             if (!_emailService.ValidarEmail(cliente.Email))
-                throw new Exception("Email inválido");
+            {
+                return BadRequest(new { mensagem = "Email inválido" });
+            }
 
             var cpfSemFormatacao = new string(cliente.Cpf.Where(char.IsDigit).ToArray());
-            if (!_cpfService.ValidarCpf(cpfSemFormatacao))
-                throw new Exception("CPF inválido");
 
-            _context.Clientes.Add(cliente);
+            if (!_cpfService.ValidarCpf(cpfSemFormatacao))
+            {
+                return BadRequest(new { mensagem = "CPF inválido" });
+            }
+
+            await _context.Clientes.AddAsync(cliente);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetCliente), new { id = cliente.Id }, cliente);
@@ -78,11 +83,16 @@ namespace DriveNow.API.Controllers
                 return NotFound();
 
             if (!_emailService.ValidarEmail(cliente.Email))
-                throw new Exception("Email inválido");
+            {
+                return BadRequest(new { mensagem = "Email inválido" });
+            }
 
             var cpfSemFormatacao = new string(cliente.Cpf.Where(char.IsDigit).ToArray());
+
             if (!_cpfService.ValidarCpf(cpfSemFormatacao))
-                throw new Exception("CPF inválido");
+            {
+                return BadRequest(new { mensagem = "CPF inválido" });
+            }
 
             clienteOld.Nome = cliente.Nome;
             clienteOld.Email = cliente.Email;

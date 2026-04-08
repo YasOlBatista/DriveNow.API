@@ -74,13 +74,19 @@ namespace DriveNow.API.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Cpf")
+                        .IsUnique();
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Clientes");
                 });
@@ -134,7 +140,7 @@ namespace DriveNow.API.Migrations
 
                     b.Property<string>("Placa")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal>("ValorDiaria")
                         .HasColumnType("decimal(18,2)");
@@ -142,6 +148,9 @@ namespace DriveNow.API.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AgenciaId");
+
+                    b.HasIndex("Placa")
+                        .IsUnique();
 
                     b.ToTable("Veiculos");
                 });

@@ -1,7 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace DriveNow.API.Models
 {
+    [Index(nameof(Placa), IsUnique = true)]
     public class Veiculo
     {
         public int Id { get; set; }
